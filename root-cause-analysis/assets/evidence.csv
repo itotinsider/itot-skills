@@ -1,0 +1,6 @@
+id,kind,source,locator,quote,script,shows
+E1,record,library/records/work-orders.csv,WO-1042,Deferred. New date not set,,The oil resample on pump P-101 was deferred without a new date
+E2,document,library/manual/P-101-manual.md,section 6.2,Sample the bearing oil every 3 months,,The manufacturer recommends quarterly oil sampling
+E3,data,historian/p101_1min.csv.gz,bearing_temp_de; 2026-03-01 00:00 to 2026-03-14 06:00 UTC,,work/bearing_trend.py,Drive-end bearing temperature rose from a daily mean of 61.2 to 74.8 degC at unchanged load
+E4,absence,library/records/work-orders.csv,"work orders on P-101 containing ""resample"" or ""oil sample"" after 2026-01-10",,,No follow-up work order exists for the caution result of 2026-01-10
+E5,statement,"J. Smith, shift supervisor, in the conversation of 2026-03-15",,,,The standby pump was not available during the event

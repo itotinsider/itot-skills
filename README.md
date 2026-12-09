@@ -10,6 +10,7 @@ how to do one kind of job well. The skills here follow the `SKILL.md` format use
 | Skill | What it does | Status |
 | --- | --- | --- |
 | [`asset-centric-uns`](asset-centric-uns/SKILL.md) | Designs an asset-centric Unified Namespace from any set of industrial data (tag lists, OPC UA dumps, topic lists, asset registers, documents). It builds one model of assets, types, attributes and relationships, maps every source signal to it, and generates the structure for an MQTT broker, OPC UA, a historian and a graph. Every entry cites its source, and a checker refuses invented ones | Draft. Tried on one data set. The summary of the standards in `references/standards.md` still needs a review against the standards themselves |
+| [`root-cause-analysis`](root-cause-analysis/SKILL.md) | Runs an evidence-based root cause analysis of an industrial event as a co-analyst for an engineer. From trend exports, alarm and shift logs, work orders, lab results, the FMEA, change records, manuals and earlier RCAs it builds the timeline, tests each hypothesis, separates physical, human and latent roots and drafts the report with actions. Every claim cites an entry in an evidence register, and a checker looks the entries up | Draft. Generalised from one training case (a hydro turbine bearing); not yet tried on another data set. The summary of methods in `references/methods.md` still needs a review against the standards themselves |
 
 ## Use a skill
 
