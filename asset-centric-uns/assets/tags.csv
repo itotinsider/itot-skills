@@ -1,0 +1,4 @@
+tag,description,unit
+L1_OVN_TT01,Oven temperature,degF
+L1_OVN_SP01,Oven temperature setpoint,degF
+L1_TEST,spare,

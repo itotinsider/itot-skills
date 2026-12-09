@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "format": "uns-model/0.1",
+    "title": "Minimal example",
+    "scope": "One line, one oven, three tags. Invented data, to show the format.",
+    "status": "draft",
+    "version": "v1",
+    "naming": {
+      "case": "PascalCase"
+    }
+  },
+  "sources": [
+    {
+      "id": "equipment",
+      "path": "equipment.csv",
+      "title": "Equipment list",
+      "kind": "assets"
+    },
+    {
+      "id": "tags",
+      "path": "tags.csv",
+      "title": "Control system tag export",
+      "kind": "signals",
+      "signal_column": "tag"
+    }
+  ],
+  "levels": [
+    {
+      "id": "Site",
+      "meaning": "ISA-95 site"
+    },
+    {
+      "id": "ProductionLine",
+      "meaning": "ISA-95 work center for discrete production"
+    },
+    {
+      "id": "WorkCell",
+      "meaning": "ISA-95 work unit for discrete production"
+    }
+  ],
+  "types": [
+    {
+      "id": "Oven",
+      "name": "Tunnel oven",
+      "based_on": "own",
+      "reasoning": "One instance, but the equipment list names it as a kind of equipment.",
+      "attributes": [
+        {
+          "id": "Temperature",
+          "kind": "measurement",
+          "datatype": "float",
+          "unit": "°C"
+        },
+        {
+          "id": "TemperatureSetpoint",
+          "kind": "setpoint",
+          "datatype": "float",
+          "unit": "°C"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "equipment",
+          "where": "id=PLANT-A-L1-OVN",
+          "quote": "Tunnel oven"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "PLANT-A",
+      "name": "Plant A",
+      "segment": "PlantA",
+      "level": "Site",
+      "parent": null,
+      "type": null,
+      "identifiers": {
+        "equipment_list": "PLANT-A"
+      },
+      "basis": "stated",
+      "evidence": [
+        {
+          "source": "equipment",
+          "where": "id=PLANT-A",
+          "quote": "Plant A"
+        }
+      ]
+    },
+    {
+      "id": "PLANT-A-L1",
+      "name": "Packaging line 1",
+      "segment": "Line01",
+      "level": "ProductionLine",
+      "parent": "PLANT-A",
+      "type": null,
+      "identifiers": {
+        "equipment_list": "PLANT-A-L1",
+        "tag_prefix": "L1"
+      },
+      "basis": "stated",
+      "evidence": [
+        {
+          "source": "equipment",
+          "where": "id=PLANT-A-L1",
+          "quote": "Packaging line 1"
+        }
+      ]
+    },
+    {
+      "id": "PLANT-A-L1-OVN",
+      "name": "Tunnel oven",
+      "segment": "Oven",
+      "level": "WorkCell",
+      "parent": "PLANT-A-L1",
+      "type": "Oven",
+      "identifiers": {
+        "equipment_list": "PLANT-A-L1-OVN",
+        "tag_prefix": "L1_OVN"
+      },
+      "basis": "stated",
+      "evidence": [
+        {
+          "source": "equipment",
+          "where": "id=PLANT-A-L1-OVN",
+          "quote": "Tunnel oven"
+        }
+      ]
+    }
+  ],
+  "relationship_types": [],
+  "relationships": [],
+  "mapping_rules": [
+    {
+      "id": "R1",
+      "source": "tags",
+      "pattern": "L1_OVN_(TT|SP)\\d+",
+      "explanation": "Tags are Line_Equipment_Function: TT is the measured temperature, SP its setpoint."
+    }
+  ],
+  "mappings": [
+    {
+      "source": "tags",
+      "signal": "L1_OVN_SP01",
+      "asset": "PLANT-A-L1-OVN",
+      "attribute": "TemperatureSetpoint",
+      "rule": "R1",
+      "transform": {
+        "from_unit": "°F",
+        "to_unit": "°C",
+        "formula": "(x - 32) / 1.8"
+      }
+    },
+    {
+      "source": "tags",
+      "signal": "L1_OVN_TT01",
+      "asset": "PLANT-A-L1-OVN",
+      "attribute": "Temperature",
+      "rule": "R1",
+      "transform": {
+        "from_unit": "°F",
+        "to_unit": "°C",
+        "formula": "(x - 32) / 1.8"
+      }
+    }
+  ],
+  "unmapped": [
+    {
+      "source": "tags",
+      "signal": "L1_TEST",
+      "why": "Described as 'spare'; no equipment and no unit."
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-001",
+      "about": [
+        "PLANT-A-L1-OVN"
+      ],
+      "question": "Is the oven's temperature really recorded in °F?",
+      "why": "The tag export says degF; the conversion in the mapping depends on it.",
+      "ask": "Controls engineer",
+      "evidence": [
+        {
+          "source": "tags",
+          "where": "tag=L1_OVN_TT01",
+          "quote": "degF"
+        }
+      ]
+    }
+  ]
+}
